@@ -11,6 +11,19 @@ const IDEAS = [
   "What's missing that you'd want before using IleLagos for real?",
 ];
 
+/** Gaps we already know about in the beta, so testers don't spend time reporting them. */
+const KNOWN_GAPS: { title: string; body: string }[] = [
+  { title: "Your account and data stay on your device", body: "There are no passwords yet, and your saved homes, messages and listings stay in this browser. You can't sign in on another phone, and other testers can't see what you add." },
+  { title: "Messages don't reach real people", body: "The sample owners and agents won't reply. WhatsApp, calls, email and text messages aren't switched on." },
+  { title: "Photos you upload are only on your device", body: "Other people can't see them yet. Videos can be added as a link (YouTube, Instagram), not uploaded." },
+  { title: "The map is an illustration", body: "Pins show roughly where homes are, not exact streets. A real map comes later." },
+  { title: "Checks aren't real yet", body: "No ID, agent licence or document is actually checked, and IleLagos never confirms property titles. Always use a lawyer and never pay before viewing." },
+  { title: "No payments", body: "You can't pay rent, deposits or fees through IleLagos — and you shouldn't send money to anyone you meet here." },
+  { title: "The homes, prices and agents are samples", body: "Area prices and travel times are rough guides based on sample homes, not market data." },
+  { title: "Translations are early drafts", body: "Yorùbá, Igbo, Hausa and Pidgin cover the main screens only and may have mistakes — corrections are very welcome." },
+  { title: "Installing needs the live website", body: "“Add to Home Screen” works on the shared link, and offline use only covers pages you've already opened." },
+];
+
 /** Where testers go to send feedback. Uses the form link in lib/beta.ts once it's set. */
 export default function FeedbackPage() {
   return (
@@ -49,6 +62,22 @@ export default function FeedbackPage() {
           ))}
         </ul>
       </div>
+
+      <section className="mt-6 rounded-2xl bg-sand-50 p-5 ring-1 ring-sand-200 sm:p-6" aria-labelledby="known-gaps">
+        <h2 id="known-gaps" className="section-title">Already known — no need to report</h2>
+        <p className="muted mt-1">These are missing on purpose in the beta. Tell us if any of them stops you from using IleLagos, though — that helps us decide what to build first.</p>
+        <ul className="mt-4 space-y-3">
+          {KNOWN_GAPS.map((g) => (
+            <li key={g.title} className="flex gap-3">
+              <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-500" aria-hidden />
+              <div>
+                <p className="text-sm font-semibold text-ink-900">{g.title}</p>
+                <p className="text-sm text-ink-700">{g.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <p className="mt-6 text-sm text-ink-500">
         Please don&apos;t include passwords, bank details or ID numbers in feedback. <Link href="/" className="link">Back to IleLagos</Link>
