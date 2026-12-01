@@ -49,7 +49,7 @@ export function ContactPlaceholder({ kind, listing, name, onClose }: { kind: Kin
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-labelledby="cp-title">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div ref={ref} className="relative w-full rounded-t-3xl bg-white p-5 sm:max-w-md sm:rounded-3xl sm:p-6">
+      <div ref={ref} className="badge-safe-pad relative w-full rounded-t-3xl bg-white p-5 sm:max-w-md sm:rounded-3xl sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <h2 id="cp-title" className="flex items-center gap-2 text-lg font-bold">
             {kind === "whatsapp" ? <span className="text-[#1f9d55]"><WhatsAppIcon size={22} /></span> : <PhoneIcon size={20} />}

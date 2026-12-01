@@ -179,3 +179,28 @@ select.field {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/*
+ * Netlify's free plan adds a "Powered by Netlify" badge (about 64px tall, bottom-right, drawn above
+ * everything) that can't be switched off. On phones and tablets, keep bottom bars, bottom sheets and
+ * floating buttons clear of it. These rules only apply when the badge is actually on the page.
+ */
+@media (max-width: 1023px) {
+  body:has(#nl-badge-frame) .badge-safe-pad {
+    padding-bottom: 76px !important;
+  }
+  body:has(#nl-badge-frame) .badge-safe-lift {
+    bottom: 80px !important;
+  }
+}
+
+/* Room at the end of every page so the footer can scroll clear of the Netlify badge. */
+body:has(#nl-badge-frame) {
+  padding-bottom: 64px;
+}
+@media (max-width: 1023px) {
+  /* Listing pages: the phone bottom bar is taller when it sits above the badge. */
+  body:has(#nl-badge-frame) .badge-safe-page {
+    padding-bottom: 14rem !important;
+  }
+}

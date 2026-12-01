@@ -367,7 +367,7 @@ export function SearchView() {
         <button
           type="button"
           onClick={() => setMapOpen(true)}
-          className="fixed bottom-5 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-ink-900 px-5 py-3 text-sm font-bold text-white shadow-float lg:hidden"
+          className="badge-safe-lift fixed bottom-5 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-ink-900 px-5 py-3 text-sm font-bold text-white shadow-float lg:hidden"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" /></svg>
           {t("search.map")}
@@ -548,7 +548,7 @@ function FilterSheet({ count, onClose, onClear, children }: { count: number; onC
   return (
     <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-labelledby="filters-title">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div ref={ref} className="absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-3xl bg-white">
+      <div ref={ref} className="badge-safe-pad absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-3xl bg-white">
         <div className="flex items-center justify-between gap-2 border-b border-sand-200 px-4 py-3">
           <button type="button" className="btn-ghost btn-icon !min-h-9 !min-w-9" onClick={onClose} aria-label="Close filters">✕</button>
           <h2 id="filters-title" className="section-title">Filters</h2>

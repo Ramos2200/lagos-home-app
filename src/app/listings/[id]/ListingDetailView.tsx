@@ -100,7 +100,7 @@ export function ListingDetailView() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-3 pb-40 lg:pb-12">
+    <div className="badge-safe-page mx-auto max-w-6xl px-4 pt-3 pb-40 lg:pb-12">
       <div className="flex items-center justify-between">
         <button onClick={() => router.back()} className="btn-ghost btn-sm -ml-3">
           <ArrowLeftIcon size={16} /> {t("listing.back")}
@@ -378,7 +378,7 @@ export function ListingDetailView() {
       </div>
 
       {/* Phones: sticky action bar keeps the main action within thumb reach */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-sand-200 bg-white/95 px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-raised backdrop-blur lg:hidden">
+      <div className="badge-safe-pad fixed inset-x-0 bottom-0 z-30 border-t border-sand-200 bg-white/95 px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-raised backdrop-blur lg:hidden">
         <div className="mx-auto max-w-xl">
           <div className="mb-2 flex items-baseline justify-between gap-3 text-sm">
             <span>

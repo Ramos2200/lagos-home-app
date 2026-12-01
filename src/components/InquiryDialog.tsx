@@ -104,7 +104,7 @@ export function InquiryDialog({
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-labelledby="inq-title">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div ref={ref} className="relative max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 sm:max-w-md sm:rounded-3xl sm:p-6">
+      <div ref={ref} className="badge-safe-pad relative max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 sm:max-w-md sm:rounded-3xl sm:p-6">
         {sentId ? (
           <div className="py-6 text-center">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-brand-700">
